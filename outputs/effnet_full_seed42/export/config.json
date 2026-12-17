@@ -1,0 +1,21 @@
+{
+  "model_name": "efficientnet_b0",
+  "num_classes": 10,
+  "image_size": 256,
+  "input_format": "RGB uint8, HxWx3, channels from g/r/z bands",
+  "resize_interpolation": "bilinear",
+  "mean": [
+    0.485,
+    0.456,
+    0.406
+  ],
+  "std": [
+    0.229,
+    0.224,
+    0.225
+  ],
+  "blur_sigma": 1.0,
+  "blur_kernel": 7,
+  "tta_rotations": 4,
+  "top_k": 3
+}

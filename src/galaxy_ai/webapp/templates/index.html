@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block title %}Galaxy Shape AI — Classifier{% endblock %}
+{% block content %}
+<div class="intro">
+  <p class="eyebrow">Galaxy morphology classifier</p>
+  <h1>What shape is this galaxy?</h1>
+  <p class="lead">Upload a colour image of a single galaxy. The model sorts it into one of {{ n_classes }} Galaxy10 DECaLS classes and shows its top three guesses.</p>
+</div>
+
+<div class="two-col">
+  <section class="card" aria-labelledby="input-title">
+    <h2 id="input-title">1. Choose an image</h2>
+    <label for="upload" class="dropzone" id="dropzone">
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 16V4"></path><path d="M7 9l5-5 5 5"></path><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"></path>
+      </svg>
+      <span class="dz-title">Drop an image here or browse</span>
+      <span class="muted small">PNG or JPG · resized to 256 × 256 · runs on CPU</span>
+      <input id="upload" type="file" accept="image/png,image/jpeg" class="visually-hidden">
+    </label>
+
+    {% if samples %}
+    <div>
+      <p class="label">Or try a galaxy from the test set</p>
+      <div class="samples">
+        {% for s in samples %}
+        <button type="button" class="sample" data-sample="{{ s.index }}" aria-pressed="false" aria-label="Test galaxy {{ s.index }} ({{ s.label }})">
+          <img src="{{ url_for('sample_image', index=s.index) }}" alt="">
+        </button>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+    <p class="muted small">Works best on a centred galaxy from a DESI Legacy Surveys–style colour image (g, r, z bands).</p>
+  </section>
+
+  <section class="card result-card" aria-labelledby="result-title" aria-live="polite">
+    <h2 id="result-title">2. Prediction</h2>
+    <p id="empty" class="muted">Choose an image or a test galaxy to see the prediction.</p>
+    <p id="status" class="muted" hidden>Classifying…</p>
+    <p id="error" class="error" role="alert" hidden></p>
+    <div id="result" hidden>
+      <div class="result-head">
+        <img id="preview" alt="The galaxy being classified" class="preview">
+        <div class="result-main">
+          <span class="muted small">Most likely</span>
+          <span id="top-class" class="top-class"></span>
+          <span id="top-pct" class="top-pct"></span>
+          <span id="true-row" class="muted small" hidden>Galaxy10 label: <span id="true-label" class="strong"></span></span>
+          <span id="verdict" class="verdict" hidden></span>
+        </div>
+      </div>
+      <h3 class="label">Top 3 classes</h3>
+      <ol id="bars" class="bars"></ol>
+      <div id="warning" class="warning" role="note" hidden>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M12 3l10 18H2z"></path><path d="M12 10v5"></path><path d="M12 18h.01"></path>
+        </svg>
+        <p id="warning-text"></p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<section class="stats" aria-label="Model at a glance">
+  <div class="stat"><div class="stat-value">{{ '%.1f' % (test_accuracy * 100) }}%</div><div class="muted small">Accuracy on {{ '{:,}'.format(n_test) }} test galaxies</div></div>
+  <div class="stat"><div class="stat-value">{{ '%.3f' % test_macro_f1 }}</div><div class="muted small">Macro-F1 (average over {{ n_classes }} classes)</div></div>
+  {% if unseen_accuracy is not none %}
+  <div class="stat"><div class="stat-value">{{ '%.1f' % (unseen_accuracy * 100) }}%</div><div class="muted small">Accuracy on {{ n_unseen }} galaxies outside Galaxy10</div></div>
+  {% endif %}
+  <div class="stat"><div class="stat-value">{{ n_classes }}</div><div class="muted small">Galaxy shape classes</div></div>
+</section>
+
+<section class="how" aria-labelledby="how-title">
+  <h2 id="how-title">How it works</h2>
+  <div class="steps">
+    <div class="step"><h3>Prepare</h3><p class="muted">The image is resized to 256 × 256, lightly blurred and normalised the same way as in training.</p></div>
+    <div class="step"><h3>Classify</h3><p class="muted">An EfficientNet-B0 network looks at the galaxy in four rotations and averages its answers.</p></div>
+    <div class="step"><h3>Explain</h3><p class="muted">You see the three most likely classes, plus a warning for classes the model often gets wrong.</p></div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+{% endblock %}

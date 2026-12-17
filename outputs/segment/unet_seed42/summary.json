@@ -1,0 +1,7 @@
+{
+    "best_val_soft_dice_mean":  0.37513987317926734,
+    "best_epoch":  15,
+    "seed":  42,
+    "run_name":  "unet_seed42",
+    "smoke_test":  false
+}

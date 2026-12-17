@@ -1,0 +1,8 @@
+{
+    "best_val_macro_f1":  0.8352731793764899,
+    "best_epoch":  24,
+    "seed":  42,
+    "run_name":  "scratch_seed42",
+    "smoke_test":  false,
+    "best_phase":  "scratch_all"
+}

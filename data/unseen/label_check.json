@@ -1,0 +1,79 @@
+{
+  "matched_galaxy10_images": 4111,
+  "per_split": {
+    "dropped": {
+      "n": 12,
+      "coverage": 1.0,
+      "agreement": 0.5
+    },
+    "test": {
+      "n": 618,
+      "coverage": 0.7750809061488673,
+      "agreement": 0.9895615866388309
+    },
+    "train": {
+      "n": 2848,
+      "coverage": 0.7584269662921348,
+      "agreement": 0.9814814814814815
+    },
+    "val": {
+      "n": 633,
+      "coverage": 0.7772511848341233,
+      "agreement": 0.9878048780487805
+    }
+  },
+  "precision_per_rule_class": {
+    "Disturbed": {
+      "n": 104,
+      "precision": 1.0
+    },
+    "Merging": {
+      "n": 410,
+      "precision": 1.0
+    },
+    "Round Smooth": {
+      "n": 472,
+      "precision": 0.9915254237288136
+    },
+    "In-between Round Smooth": {
+      "n": 215,
+      "precision": 0.9534883720930233
+    },
+    "Cigar Shaped Smooth": {
+      "n": 21,
+      "precision": 1.0
+    },
+    "Barred Spiral": {
+      "n": 615,
+      "precision": 0.967479674796748
+    },
+    "Unbarred Tight Spiral": {
+      "n": 330,
+      "precision": 0.9878787878787879
+    },
+    "Unbarred Loose Spiral": {
+      "n": 57,
+      "precision": 0.8421052631578947
+    },
+    "Edge-on without Bulge": {
+      "n": 154,
+      "precision": 0.9935064935064936
+    },
+    "Edge-on with Bulge": {
+      "n": 753,
+      "precision": 0.9960159362549801
+    }
+  },
+  "unseen_candidates_per_class": {
+    "Disturbed": 16,
+    "Merging": 434,
+    "Round Smooth": 8222,
+    "In-between Round Smooth": 13098,
+    "Cigar Shaped Smooth": 2421,
+    "Barred Spiral": 2940,
+    "Unbarred Tight Spiral": 1776,
+    "Unbarred Loose Spiral": 1189,
+    "Edge-on without Bulge": 70,
+    "Edge-on with Bulge": 963
+  }
+}

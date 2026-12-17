@@ -1,0 +1,8 @@
+{
+    "best_val_macro_f1":  0.8191328306631469,
+    "best_epoch":  55,
+    "seed":  42,
+    "run_name":  "effnet_seed42",
+    "smoke_test":  false,
+    "best_phase":  "phase3_all"
+}

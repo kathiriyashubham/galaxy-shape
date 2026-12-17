@@ -1,0 +1,8 @@
+{
+  "best_val_macro_f1": 0.840068876305668,
+  "best_epoch": 16,
+  "seed": 0,
+  "run_name": "norot_full_seed0",
+  "smoke_test": false,
+  "best_phase": "full_all"
+}

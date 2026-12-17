@@ -1,0 +1,212 @@
+[
+  {
+    "epoch": 1,
+    "lr": 0.000998458666866564,
+    "train_loss": 1.1814996472683297,
+    "val_soft_dice_spiral": 0.16593645689193715,
+    "val_soft_dice_bar": 0.1558770360745292,
+    "val_soft_dice_mean": 0.16090674648323317,
+    "improved": true,
+    "seconds": 88.4476408000337
+  },
+  {
+    "epoch": 2,
+    "lr": 0.0009938441702975688,
+    "train_loss": 0.8290622537753668,
+    "val_soft_dice_spiral": 0.23170807506579438,
+    "val_soft_dice_bar": 0.441108952335829,
+    "val_soft_dice_mean": 0.3364085137008117,
+    "improved": true,
+    "seconds": 38.36722080002073
+  },
+  {
+    "epoch": 3,
+    "lr": 0.0009861849601988382,
+    "train_loss": 0.7698388149939388,
+    "val_soft_dice_spiral": 0.23214906253051495,
+    "val_soft_dice_bar": 0.4704042165378773,
+    "val_soft_dice_mean": 0.35127663953419613,
+    "improved": true,
+    "seconds": 39.299201100016944
+  },
+  {
+    "epoch": 4,
+    "lr": 0.0009755282581475767,
+    "train_loss": 0.7612762433218668,
+    "val_soft_dice_spiral": 0.24199492535078357,
+    "val_soft_dice_bar": 0.48706012406279653,
+    "val_soft_dice_mean": 0.36452752470679006,
+    "improved": true,
+    "seconds": 40.144921400002204
+  },
+  {
+    "epoch": 5,
+    "lr": 0.0009619397662556432,
+    "train_loss": 0.7570814229996807,
+    "val_soft_dice_spiral": 0.24523587834641983,
+    "val_soft_dice_bar": 0.4931716914633726,
+    "val_soft_dice_mean": 0.3692037849048962,
+    "improved": true,
+    "seconds": 40.620967200025916
+  },
+  {
+    "epoch": 6,
+    "lr": 0.0009455032620941838,
+    "train_loss": 0.7551689700907972,
+    "val_soft_dice_spiral": 0.2474905577071164,
+    "val_soft_dice_bar": 0.48977377516748816,
+    "val_soft_dice_mean": 0.3686321664373023,
+    "improved": false,
+    "seconds": 41.036661399994045
+  },
+  {
+    "epoch": 7,
+    "lr": 0.000926320082177046,
+    "train_loss": 0.7545076113149344,
+    "val_soft_dice_spiral": 0.2440182612103382,
+    "val_soft_dice_bar": 0.49097977061743214,
+    "val_soft_dice_mean": 0.3674990159138852,
+    "improved": false,
+    "seconds": 41.611713299993426
+  },
+  {
+    "epoch": 8,
+    "lr": 0.0009045084971874736,
+    "train_loss": 0.7524566811969481,
+    "val_soft_dice_spiral": 0.24978864070120815,
+    "val_soft_dice_bar": 0.4930614122651407,
+    "val_soft_dice_mean": 0.37142502648317444,
+    "improved": true,
+    "seconds": 41.39622260001488
+  },
+  {
+    "epoch": 9,
+    "lr": 0.0008802029828000154,
+    "train_loss": 0.7506715402186636,
+    "val_soft_dice_spiral": 0.2476391006856388,
+    "val_soft_dice_bar": 0.49228762146638183,
+    "val_soft_dice_mean": 0.3699633610760103,
+    "improved": false,
+    "seconds": 41.384291899972595
+  },
+  {
+    "epoch": 10,
+    "lr": 0.0008535533905932736,
+    "train_loss": 0.750683907105262,
+    "val_soft_dice_spiral": 0.2461563256198443,
+    "val_soft_dice_bar": 0.49329889288766776,
+    "val_soft_dice_mean": 0.36972760925375603,
+    "improved": false,
+    "seconds": 41.85722860007081
+  },
+  {
+    "epoch": 11,
+    "lr": 0.0008247240241650918,
+    "train_loss": 0.7494091630341059,
+    "val_soft_dice_spiral": 0.25083756955393793,
+    "val_soft_dice_bar": 0.49467090475816927,
+    "val_soft_dice_mean": 0.3727542371560536,
+    "improved": true,
+    "seconds": 41.99392480007373
+  },
+  {
+    "epoch": 12,
+    "lr": 0.0007938926261462365,
+    "train_loss": 0.7489047545984567,
+    "val_soft_dice_spiral": 0.24571233764469,
+    "val_soft_dice_bar": 0.4921792799338934,
+    "val_soft_dice_mean": 0.3689458087892917,
+    "improved": false,
+    "seconds": 41.88621160003822
+  },
+  {
+    "epoch": 13,
+    "lr": 0.0007612492823579742,
+    "train_loss": 0.7482514311391187,
+    "val_soft_dice_spiral": 0.2437796729436087,
+    "val_soft_dice_bar": 0.49148558635530015,
+    "val_soft_dice_mean": 0.3676326296494544,
+    "improved": false,
+    "seconds": 42.13721150008496
+  },
+  {
+    "epoch": 14,
+    "lr": 0.0007269952498697732,
+    "train_loss": 0.7479363602687077,
+    "val_soft_dice_spiral": 0.252117673233331,
+    "val_soft_dice_bar": 0.4913800554274768,
+    "val_soft_dice_mean": 0.3717488643304039,
+    "improved": false,
+    "seconds": 41.974777100025676
+  },
+  {
+    "epoch": 15,
+    "lr": 0.0006913417161825447,
+    "train_loss": 0.7469863449952688,
+    "val_soft_dice_spiral": 0.256007035599367,
+    "val_soft_dice_bar": 0.4942727107591677,
+    "val_soft_dice_mean": 0.37513987317926734,
+    "improved": true,
+    "seconds": 42.47041539999191
+  },
+  {
+    "epoch": 16,
+    "lr": 0.0006545084971874736,
+    "train_loss": 0.7463848125862788,
+    "val_soft_dice_spiral": 0.24880156075835086,
+    "val_soft_dice_bar": 0.49452010954217535,
+    "val_soft_dice_mean": 0.3716608351502631,
+    "improved": false,
+    "seconds": 42.335553399985656
+  },
+  {
+    "epoch": 17,
+    "lr": 0.0006167226819279527,
+    "train_loss": 0.7459353720208248,
+    "val_soft_dice_spiral": 0.2478130852280472,
+    "val_soft_dice_bar": 0.4949244056772979,
+    "val_soft_dice_mean": 0.37136874545267257,
+    "improved": false,
+    "seconds": 42.52393080003094
+  },
+  {
+    "epoch": 18,
+    "lr": 0.0005782172325201154,
+    "train_loss": 0.7456402934818382,
+    "val_soft_dice_spiral": 0.24950329369772017,
+    "val_soft_dice_bar": 0.49665551224026966,
+    "val_soft_dice_mean": 0.3730794029689949,
+    "improved": false,
+    "seconds": 42.250680699944496
+  },
+  {
+    "epoch": 19,
+    "lr": 0.0005392295478639224,
+    "train_loss": 0.7452418305069567,
+    "val_soft_dice_spiral": 0.25475468227299386,
+    "val_soft_dice_bar": 0.4945326374826472,
+    "val_soft_dice_mean": 0.37464365987782056,
+    "improved": false,
+    "seconds": 42.38944270007778
+  },
+  {
+    "epoch": 20,
+    "lr": 0.0004999999999999999,
+    "train_loss": 0.7448267493262348,
+    "val_soft_dice_spiral": 0.24900540158062187,
+    "val_soft_dice_bar": 0.4966070736624156,
+    "val_soft_dice_mean": 0.3728062376215187,
+    "improved": false,
+    "seconds": 42.47546019998845
+  },
+  {
+    "epoch": 21,
+    "lr": 0.0004607704521360775,
+    "train_loss": 0.7441535148634968,
+    "val_soft_dice_spiral": 0.24976939577310345,
+    "val_soft_dice_bar": 0.49838679285688714,
+    "val_soft_dice_mean": 0.3740780943149953,
+    "improved": false,
+    "seconds": 42.37631560000591
+  }
+]

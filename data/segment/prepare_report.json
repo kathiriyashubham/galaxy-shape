@@ -1,0 +1,30 @@
+{
+  "galaxies": 7606,
+  "split_sizes": {
+    "train": 5324,
+    "test": 1141,
+    "val": 1141
+  },
+  "spiral_asked": 6536,
+  "spiral_median_best_pixel_share": 0.4,
+  "spiral_pixel_share_above_threshold": 0.059172197341490144,
+  "spiral_galaxies_with_any_marked_pixel": 6152,
+  "bar_asked": 4575,
+  "bar_median_best_pixel_share": 0.6666666666666666,
+  "bar_pixel_share_above_threshold": 0.005799507046671128,
+  "bar_galaxies_with_any_marked_pixel": 3415,
+  "split_by_task": {
+    "train": {
+      "spiral": 4574,
+      "bar": 3203
+    },
+    "val": {
+      "spiral": 981,
+      "bar": 686
+    },
+    "test": {
+      "spiral": 981,
+      "bar": 686
+    }
+  }
+}

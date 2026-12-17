@@ -1,0 +1,46 @@
+{
+  "split": "test",
+  "model": "effnet_full_seed42 (TTA4)",
+  "summary": "In-between Round Smooth predicted as Cigar Shaped Smooth",
+  "examples": [
+    {
+      "index": 5957,
+      "true": "In-between Round Smooth",
+      "pred": "Cigar Shaped Smooth",
+      "confidence": 0.957,
+      "axis_ratio_b_over_a": 0.39
+    },
+    {
+      "index": 5819,
+      "true": "In-between Round Smooth",
+      "pred": "Cigar Shaped Smooth",
+      "confidence": 0.943,
+      "axis_ratio_b_over_a": 0.43
+    },
+    {
+      "index": 6676,
+      "true": "In-between Round Smooth",
+      "pred": "Cigar Shaped Smooth",
+      "confidence": 0.921,
+      "axis_ratio_b_over_a": 0.45
+    }
+  ],
+  "evidence": {
+    "train_axis_ratio_IQR_true_class": [
+      0.58,
+      0.69
+    ],
+    "train_axis_ratio_IQR_predicted_class": [
+      0.35,
+      0.48
+    ],
+    "train_true_class_with_predicted_like_axis_ratio_frac": 0.1,
+    "class_weight_true_class": 0.837,
+    "class_weight_predicted_class": 2.064,
+    "test_predicted_class_precision": 0.754,
+    "test_predicted_class_recall": 0.92,
+    "test_predicted_as_predicted_class": 61,
+    "test_true_predicted_class": 50
+  },
+  "axis_ratio_method": "galaxy_ai.analysis.axis_ratio (second moments, central 96 px)"
+}

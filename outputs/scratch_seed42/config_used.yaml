@@ -1,0 +1,94 @@
+seed: 42
+paths:
+  raw_h5: D:\galxy\data\raw\Galaxy10_DECals.h5
+  processed_dir: D:\galxy\data\processed
+  splits_dir: D:\galxy\data\splits
+  outputs_dir: D:\galxy\outputs
+dataset:
+  url: https://zenodo.org/records/10845026/files/Galaxy10_DECals.h5
+  sha256: 19AEFC477C41BB7F77FF07599A6B82A038DC042F889A111B0D4D98BB755C1571
+  image_size: 256
+  num_channels: 3
+  duplicate_radius_arcsec: 35.0
+  drop_conflicting_identical: true
+  conversion_chunk_size: 512
+  class_names:
+  - Disturbed
+  - Merging
+  - Round Smooth
+  - In-between Round Smooth
+  - Cigar Shaped Smooth
+  - Barred Spiral
+  - Unbarred Tight Spiral
+  - Unbarred Loose Spiral
+  - Edge-on without Bulge
+  - Edge-on with Bulge
+split:
+  train: 0.7
+  val: 0.15
+  test: 0.15
+preprocess:
+  mean:
+  - 0.485
+  - 0.456
+  - 0.406
+  std:
+  - 0.229
+  - 0.224
+  - 0.225
+  blur_sigma: 1.0
+  blur_kernel: 7
+augment:
+  rotation: true
+  rotation_degrees: 360
+  hflip_p: 0.5
+  vflip_p: 0.5
+  crop_scale:
+  - 0.85
+  - 1.0
+  blur_sigma_range:
+  - 0.3
+  - 1.2
+model:
+  name: efficientnet_b0
+  pretrained: false
+  drop_rate: 0.2
+loss:
+  label_smoothing: 0.1
+  class_weight_power: 0.5
+training:
+  batch_size: 32
+  fallback_batch_size: 16
+  eval_batch_size: 64
+  num_workers: 4
+  amp: true
+  weight_decay: 0.01
+  early_stopping_patience: 5
+  phases: &id001
+  - name: scratch_all
+    unfreeze: all
+    lr: 0.001
+    max_epochs: 30
+  scratch_phases: *id001
+  batch_size_used: 32
+smoke_test:
+  train_samples: 256
+  val_samples: 128
+  epochs_per_phase: 1
+evaluation:
+  ece_bins: 15
+  tta_rotations: 4
+inference:
+  top_k: 3
+config_path: D:\galxy\configs\classify.yaml
+class_weights:
+- 1.1611508131027222
+- 0.8784298300743103
+- 0.7333804965019226
+- 0.8374315500259399
+- 2.0637142658233643
+- 0.8341953754425049
+- 0.8825571537017822
+- 0.7388063669204712
+- 0.9986562132835388
+- 0.8716777563095093

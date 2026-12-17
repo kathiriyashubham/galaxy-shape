@@ -1,0 +1,78 @@
+# Stage 2 settings (spiral-arm and bar segmentation); paths are relative to the project root.
+
+seed: 42
+
+paths:
+  gz3d_dir: data/external/gz3d
+  segment_dir: data/segment
+  outputs_dir: outputs/segment
+
+gz3d:
+  base_url: https://dr17.sdss.org/sas/dr17/manga/morphology/galaxyzoo3d/v4_0_0
+  metadata_file: gz3d_metadata.fits
+  sha1_file: manga_morphology_galaxyzoo3d_v4_0_0.sha1sum
+  # Keep galaxies where at least this many volunteers drew spiral arms or a bar.
+  min_votes: 3
+  # The SDSS server limits each connection to about 15 KB/s.
+  download_workers: 16
+  request_timeout_s: 120
+  # Every GZ3D image and mask is 525 x 525 pixels at 0.099"/px (about 52" of sky).
+  mask_size: 525
+  mask_pixscale_arcsec: 0.099
+
+images:
+  cutout_url: https://www.legacysurvey.org/viewer/jpeg-cutout
+  # ls-dr8 matches the Galaxy10 images used in Stage 1.
+  cutout_layer: ls-dr8
+  # DESI cutouts cover the same 52" patch as the masks, at 224 x 224 pixels.
+  image_size: 224
+  download_workers: 2
+  request_interval_s: 0.5
+  request_timeout_s: 60
+  user_agent: galaxy-classifier-eval/1.0
+
+split:
+  train: 0.70
+  val: 0.15
+  test: 0.15
+
+# Per task (spiral, bar): a pixel counts as marked when at least this share of volunteers drew it.
+# Volunteers agree far less on arm pixels (typical best pixel 40%) than on bars (80%).
+target_thresholds: [0.2, 0.5]
+
+preprocess:
+  mean: [0.485, 0.456, 0.406]
+  std: [0.229, 0.224, 0.225]
+  # Same blur scheme as Stage 1: fixed at eval, random in training.
+  blur_sigma: 1.0
+  blur_kernel: 7
+
+augment:
+  rotation_degrees: 360
+  hflip_p: 0.5
+  vflip_p: 0.5
+  blur_sigma_range: [0.3, 1.2]
+
+model:
+  encoder: efficientnet_b0
+  pretrained: true
+  decoder_channels: [256, 128, 64, 32, 16]
+
+loss:
+  # Total loss = BCE + dice_weight * soft Dice, over tasks volunteers were asked.
+  dice_weight: 1.0
+
+training:
+  batch_size: 16
+  eval_batch_size: 32
+  num_workers: 4
+  amp: true
+  lr: 1.0e-3
+  weight_decay: 0.01
+  max_epochs: 40
+  early_stopping_patience: 6
+
+smoke_test:
+  train_samples: 128
+  val_samples: 64
+  epochs: 1

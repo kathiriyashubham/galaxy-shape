@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Galaxy Shape AI — Model report{% endblock %}
+{% block content %}
+<div class="intro">
+  <p class="eyebrow">Model report</p>
+  <h1>How good is the model?</h1>
+  <p class="lead">EfficientNet-B0 trained on Galaxy10 DECaLS. Scores come from galaxies it never saw in training, with 4-rotation averaging.</p>
+</div>
+
+<section class="stats" aria-label="Headline scores">
+  <div class="stat"><div class="stat-value">{{ '%.1f' % (test_accuracy * 100) }}%</div><div class="muted small">Test accuracy</div></div>
+  <div class="stat"><div class="stat-value">{{ '%.3f' % test_macro_f1 }}</div><div class="muted small">Test macro-F1</div></div>
+  {% if unseen_accuracy is not none %}
+  <div class="stat"><div class="stat-value">{{ '%.1f' % (unseen_accuracy * 100) }}%</div><div class="muted small">Accuracy on galaxies outside Galaxy10</div></div>
+  {% endif %}
+</section>
+
+<section class="card" aria-labelledby="per-class-title">
+  <h2 id="per-class-title">Score per class</h2>
+  <p class="muted small">F1 on the Galaxy10 test set. 1.0 would be perfect.</p>
+  <div class="table-scroll">
+    <table class="scores">
+      <thead>
+        <tr><th scope="col">Class</th><th scope="col" class="bar-col">F1</th><th scope="col" class="num">Precision</th><th scope="col" class="num">Recall</th><th scope="col" class="num">Galaxies</th></tr>
+      </thead>
+      <tbody>
+        {% for r in rows %}
+        <tr>
+          <th scope="row">{{ r.name }}</th>
+          <td><div class="bar-cell"><div class="track"><div class="fill{% if r.f1 < 0.7 %} low{% endif %}" style="width: {{ '%.1f' % (r.f1 * 100) }}%"></div></div><span class="num">{{ '%.2f' % r.f1 }}</span></div></td>
+          <td class="num muted">{{ '%.2f' % r.precision }}</td>
+          <td class="num muted">{{ '%.2f' % r.recall }}</td>
+          <td class="num muted">{{ '{:,}'.format(r.support) }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<div class="two-col">
+  <section class="card" aria-labelledby="compare-title">
+    <h2 id="compare-title">Compared with simpler models</h2>
+    <p class="muted small">Macro-F1 on the test set; one training run each.</p>
+    <ol class="bars">
+      {% for m in comparison %}
+      <li>
+        <div class="bar-label"><span{% if m.final %} class="strong"{% endif %}>{{ m.label }}</span><span class="num muted">{{ '%.3f' % m.macro_f1 }}</span></div>
+        <div class="track"><div class="fill{% if not m.final %} alt{% endif %}" style="width: {{ '%.1f' % ([m.macro_f1 * 100, 1.5] | max) }}%"></div></div>
+      </li>
+      {% endfor %}
+    </ol>
+  </section>
+
+  <section class="card" aria-labelledby="weak-title">
+    <h2 id="weak-title">Hardest classes</h2>
+    <ul class="weak">
+      {% for r in weakest %}
+      <li><span class="strong">{{ r.name }}</span>: F1 {{ '%.2f' % r.f1 }} — {{ '%.0f' % (r.precision * 100) }}% of its predictions are right, and it finds {{ '%.0f' % (r.recall * 100) }}% of the real ones.</li>
+      {% endfor %}
+    </ul>
+  </section>
+</div>
+{% endblock %}

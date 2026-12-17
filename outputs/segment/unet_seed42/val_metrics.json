@@ -1,0 +1,50 @@
+{
+  "no_tta": {
+    "spiral": {
+      "galaxies": 981,
+      "soft_dice": 0.2560068017880624,
+      "threshold": 0.2,
+      "target_threshold": 0.2,
+      "dice": 0.6010592605654937,
+      "iou": 0.42965312512698706,
+      "precision": 0.5215511664508056,
+      "recall": 0.7091688074584669
+    },
+    "bar": {
+      "galaxies": 686,
+      "soft_dice": 0.4942727345779501,
+      "threshold": 0.95,
+      "target_threshold": 0.5,
+      "dice": 0.6930150519933493,
+      "iou": 0.5302395050917013,
+      "precision": 0.6078803594660069,
+      "recall": 0.8058799251001334
+    },
+    "mean_soft_dice": 0.37513976818300626,
+    "mean_dice": 0.6470371562794215
+  },
+  "tta4": {
+    "spiral": {
+      "galaxies": 981,
+      "soft_dice": 0.2550534687936875,
+      "threshold": 0.2,
+      "target_threshold": 0.2,
+      "dice": 0.6033888863206738,
+      "iou": 0.4320378668125199,
+      "precision": 0.5172488469049005,
+      "recall": 0.7239522836525715
+    },
+    "bar": {
+      "galaxies": 686,
+      "soft_dice": 0.4947362866941991,
+      "threshold": 0.95,
+      "target_threshold": 0.5,
+      "dice": 0.698606727733049,
+      "iou": 0.5368144607940972,
+      "precision": 0.620380533494446,
+      "recall": 0.7994070748313867
+    },
+    "mean_soft_dice": 0.3748948777439433,
+    "mean_dice": 0.6509978070268614
+  }
+}

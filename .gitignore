@@ -1,0 +1,18 @@
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.conda/
+*.zip
+
+# Large data and checkpoints stay local (GitHub refuses files over 100 MB).
+*.h5
+*.npy
+*.fits
+*.pth
+!outputs/effnet_full_seed42/export/best_model.pth
+data/raw/
+data/external/
+data/segment/images/
+data/unseen/*/cutouts/
