@@ -1,4 +1,4 @@
-"""Flask web app: upload a galaxy image, get the top-3 classes (CPU), view the model report."""
+"""Flask web app: upload one or more galaxy images, get the top-3 classes (CPU), view the report."""
 
 from __future__ import annotations
 
@@ -82,8 +82,18 @@ def create_app(cfg: dict[str, Any]) -> Flask:
         )
         return {"top": top, "warning": warning}
 
+    max_file_bytes = web_cfg["max_upload_mb"] * 2**20
+    max_batch = web_cfg["max_batch_images"]
+
+    def read_upload(upload: Any) -> np.ndarray:
+        """Decode one uploaded file, enforcing the per-image size limit."""
+        data = upload.read()
+        if len(data) > max_file_bytes:
+            raise ValueError(f"The image is larger than {web_cfg['max_upload_mb']} MB.")
+        return image_to_array(data)
+
     app = Flask(__name__)
-    app.config["MAX_CONTENT_LENGTH"] = web_cfg["max_upload_mb"] * 2**20
+    app.config["MAX_CONTENT_LENGTH"] = web_cfg["max_batch_mb"] * 2**20
 
     @app.get("/")
     def classifier_page() -> str:
@@ -99,6 +109,7 @@ def create_app(cfg: dict[str, Any]) -> Flask:
             if unseen_report is None
             else sum(c["support"] for c in unseen_report["per_class"].values()),
             n_classes=len(class_names),
+            max_batch=max_batch,
         )
 
     @app.get("/sample/<int:index>.png")
@@ -123,14 +134,35 @@ def create_app(cfg: dict[str, Any]) -> Flask:
         if upload is None or upload.filename == "":
             return jsonify(error="Choose an image file first."), 400
         try:
-            array = image_to_array(upload.read())
+            array = read_upload(upload)
         except ValueError as err:
-            return jsonify(error=str(err)), 400
+            status = 413 if "larger than" in str(err) else 400
+            return jsonify(error=str(err)), status
         return jsonify(classify(array))
+
+    @app.post("/api/predict-batch")
+    def predict_batch_api():
+        uploads = [u for u in request.files.getlist("images") if u.filename]
+        if not uploads:
+            return jsonify(error="Choose one or more image files first."), 400
+        if len(uploads) > max_batch:
+            return jsonify(error=f"Choose at most {max_batch} images at a time."), 400
+        results = []
+        for upload in uploads:
+            try:
+                results.append({"filename": upload.filename, **classify(read_upload(upload))})
+            except ValueError as err:
+                results.append({"filename": upload.filename, "error": str(err)})
+        counts = {name: 0 for name in class_names}
+        for result in results:
+            if "top" in result:
+                counts[result["top"][0]["name"]] += 1
+        return jsonify(results=results, counts=counts)
 
     @app.errorhandler(413)
     def too_large(_err):
-        return jsonify(error=f"The image is larger than {web_cfg['max_upload_mb']} MB."), 413
+        message = f"The upload is larger than {web_cfg['max_batch_mb']} MB in total."
+        return jsonify(error=message), 413
 
     @app.get("/report")
     def report_page() -> str:

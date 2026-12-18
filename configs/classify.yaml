@@ -125,6 +125,9 @@ webapp:
   host: 127.0.0.1
   port: 5000
   max_upload_mb: 10
+  # Multi-image upload: most images per request, and total request size.
+  max_batch_images: 20
+  max_batch_mb: 60
   # Warn when the predicted class was right less often than this on the test set.
   precision_warning_below: 0.8
   # Galaxy10 test-split images offered as one-click examples.

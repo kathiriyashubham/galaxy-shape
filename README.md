@@ -66,7 +66,7 @@ python scripts/evaluate_segmenter.py --mean-map-baseline --split test
 python scripts/run_webapp.py
 ```
 
-Open http://127.0.0.1:5000 and upload a galaxy image (or click a test galaxy) to get the top 3 classes. A warning appears when the predicted class is often wrong on the test set. The Model report page shows per-class scores and model comparisons.
+Open http://127.0.0.1:5000 and upload a galaxy image (or click a test galaxy) to get the top 3 classes. A warning appears when the predicted class is often wrong on the test set. Select several images at once (up to 20, set by `webapp.max_batch_images`) to see them grouped by predicted class, with a count per class; click any image for its top 3. The Model report page shows per-class scores and model comparisons.
 
 Single image from the command line: `python scripts/predict_classifier.py --package outputs/effnet_full_seed42/export image.png`
 
